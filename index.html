@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shortcodes Pro</title>
+  <link rel="stylesheet" href="index.css">
+  <!-- Include html2pdf library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>M.Sc 2025-2027</h1>
+    <div id="keyDisplay" class="key-badge" style="display: none;"></div>
+  </div>
+
+  <div class="tabs">
+    <button id="tabCreate" class="tab-btn active">Write Document</button>
+    <button id="tabView" class="tab-btn">View Saved Documents</button>
+  </div>
+
+  <!-- Create View -->
+  <div id="createView" class="view-section active">
+    <div class="glass-card">
+      <div class="form-group">
+        <input type="text" id="title" placeholder="Document Title" autocomplete="off">
+        <textarea id="content" placeholder="Start typing your document here..."></textarea>
+      </div>
+      <div class="button-group">
+        <button id="saveBtn">Save Document</button>
+        <button id="cancelEditBtn" style="display: none;">Cancel Edit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- List View -->
+  <div id="listView" class="view-section">
+    <div class="document-grid" id="list">
+      <div style="text-align: center; color: var(--text-secondary); padding: 2rem; grid-column: 1 / -1;">Loading documents...</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Full Document Modal -->
+<div id="docModal" class="modal-overlay">
+  <button id="closeModalBtn" class="modal-close">&times;</button>
+  <div class="modal-content">
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast">Saved Successfully!</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
